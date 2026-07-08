@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Headrick | Plataforma Legal Definitiva</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        corporate: {
+                            blue: '#1a3b6d',      // Azul Marino Headrick
+                            light: '#3b82f6',     // Azul más claro
+                            bg: '#f8fafc',        // Fondo grisáceo muy claro
+                            navy: '#0f2540',      // Azul oscuro para texto
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .font-serif { font-family: 'Playfair Display', serif; }
+        html { scroll-behavior: smooth; }
+        .chat-scroll::-webkit-scrollbar { width: 4px; }
+        .chat-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
+        .chat-scroll::-webkit-scrollbar-thumb { background: #1a3b6d; border-radius: 2px; }
+        
+        /* Animación Acordeón */
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.4s ease-out; }
+        .accordion-item.active .accordion-content { max-height: 1000px; padding-top: 1rem; padding-bottom: 1.5rem; }
+        .accordion-item.active .chevron { transform: rotate(180deg); }
+        .chevron { transition: transform 0.3s ease; }
+
+        .lawyer-card img { filter: grayscale(100%); transition: filter 0.4s ease; }
+        .lawyer-card:hover img { filter: grayscale(0%); }
+        .nav-link { position: relative; }
+        .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #1a3b6d; transition: width 0.3s; }
+        .nav-link:hover::after { width: 100%; }
+        
+        .logo-img { object-fit: contain; }
+    </style>
+</head>
+<body class="bg-white text-slate-700 selection:bg-corporate-blue/20 selection:text-corporate-blue">
+
+    <!-- NAVBAR (Ajustada para que no tape el contenido) -->
+    <nav class="fixed top-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm py-3">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#inicio" class="flex items-center gap-3">
+                <img src="https://i.pinimg.com/1200x/d5/2a/2d/d52a2d8f3602e7ac1564edb6bff0391b.jpg" alt="Headrick" class="h-10 md:h-12 logo-img">
+            </a>
+            <div class="hidden md:flex items-center gap-8 text-sm text-slate-600 font-medium">
+                <a href="#firma" class="nav-link hover:text-corporate-blue transition-colors">La Firma</a>
+                <a href="#practicas" class="nav-link hover:text-corporate-blue transition-colors">Prácticas</a>
+                <a href="#equipo" class="nav-link hover:text-corporate-blue transition-colors">Equipo</a>
+                <a href="#libros" class="nav-link hover:text-corporate-blue transition-colors">Libros</a>
+                <a href="#insights" class="nav-link hover:text-corporate-blue transition-colors">Insights</a>
+                <a href="#contacto" class="nav-link hover:text-corporate-blue transition-colors">Contacto</a>
+            </div>
+            <button onclick="openChat()" class="bg-corporate-blue text-white px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-corporate-light transition-colors flex items-center gap-2">
+                <i data-lucide="bot" class="w-4 h-4"></i> Consultar IA
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO (Ajustado con pt-24 para que el logo no sea tapado por la cabecera) -->
+    <header id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-12">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://headrick.com.do/wp-content/themes/headrick/img/landingpic-md.jpg');"></div>
+        <div class="absolute inset-0 bg-gradient-to-b from-corporate-blue/50 via-corporate-blue/30 to-corporate-blue/70 z-10"></div>
+        
+        <div class="relative z-20 text-center max-w-5xl mx-auto px-6 flex flex-col items-center">
+            <div class="bg-white/95 p-4 rounded-lg shadow-2xl mb-8 backdrop-blur-sm">
+                <img src="https://i.pinimg.com/1200x/d5/2a/2d/d52a2d8f3602e7ac1564edb6bff0391b.jpg" alt="Headrick" class="h-24 md:h-32 logo-img">
+            </div>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-white leading-tight mb-6 drop-shadow-lg">Tradicionalmente enfocados en la trayectoria. <br><span class="text-corporate-light italic font-light">Modernamente enfocados en usted.</span></h1>
+            <p class="text-lg md:text-xl text-slate-100 max-w-3xl mx-auto mb-10 font-light drop-shadow-md">Una firma de abogados líder en la República Dominicana, reconocida por su excelencia, integridad y soluciones corporativas innovadoras desde 1985.</p>
+            <div class="flex flex-col md:flex-row gap-4 justify-center">
+                <a href="#practicas" class="bg-white text-corporate-blue px-8 py-4 text-sm font-bold uppercase tracking-widest rounded-sm hover:bg-slate-100 transition-all flex items-center justify-center gap-2 group shadow-xl">
+                    Explorar Áreas de Práctica <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <button onclick="openChat()" class="border border-white text-white px-8 py-4 text-sm font-bold uppercase tracking-widest rounded-sm hover:bg-white/10 transition-all">Iniciar Consulta IA</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- LA FIRMA -->
+    <section id="firma" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center mb-24">
+            <div class="relative">
+                <img src="https://headrick.com.do/wp-content/uploads/2016/09/int-history.jpg" alt="Oficina Headrick" class="rounded-lg shadow-2xl border border-slate-200 w-full">
+                <div class="absolute -bottom-6 -right-6 bg-corporate-blue text-white p-6 rounded-lg hidden md:block shadow-xl">
+                    <p class="font-serif text-4xl font-bold">1985</p>
+                    <p class="text-xs uppercase tracking-widest font-semibold">Año de Fundación</p>
+                </div>
+            </div>
+            <div>
+                <span class="text-corporate-blue text-sm font-bold uppercase tracking-widest mb-4 block">Nuestra Historia</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-corporate-navy mb-6 leading-tight">Una firma vanguardista con tres décadas de trayectoria.</h2>
+                <p class="text-slate-600 mb-4 leading-relaxed">Headrick fue fundada en 1985 por William C. Headrick, Roberto Rizik Cabral, Francisco Álvarez Valdez y Mary Fernández Rodríguez. En aquel momento, la firma era conocida por ser una de las primeras en alojar socios que no eran familiares.</p>
+                <p class="text-slate-600 mb-4 leading-relaxed">El inicio de la década del 2000 trajo la incorporación de Marisol Vicens Bello y Sarah De León Perelló. Esto marcó la transformación de nuestras instalaciones, trasladándonos a la Torre Forum, en el centro corporativo de Santo Domingo.</p>
+                <p class="text-slate-600 leading-relaxed">Headrick supo adaptarse a la transformación de la economía dominicana, pasando de ser agrícola a caracterizarse por servicios, turismo, zonas francas y telecomunicaciones.</p>
+            </div>
+        </div>
+
+        <div class="grid md:grid-cols-3 gap-8 mb-24">
+            <div class="bg-corporate-bg border border-slate-200 p-8 rounded-lg hover:shadow-lg transition-shadow">
+                <i data-lucide="compass" class="w-10 h-10 text-corporate-blue mb-4"></i>
+                <h3 class="text-corporate-navy font-serif text-2xl mb-3">Misión</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Ofrecer asesoramiento con los más altos niveles de fiabilidad, rapidez, honestidad y calidad, centrados en resolver las necesidades de nuestros clientes con asistencia personalizada.</p>
+            </div>
+            <div class="bg-corporate-bg border border-slate-200 p-8 rounded-lg hover:shadow-lg transition-shadow">
+                <i data-lucide="eye" class="w-10 h-10 text-corporate-blue mb-4"></i>
+                <h3 class="text-corporate-navy font-serif text-2xl mb-3">Visión</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Fortalecer nuestra posición como despachos de abogados líderes en la República Dominicana, superando expectativas con buena relación costo-beneficio y compromiso social.</p>
+            </div>
+            <div class="bg-corporate-bg border border-slate-200 p-8 rounded-lg hover:shadow-lg transition-shadow">
+                <i data-lucide="heart" class="w-10 h-10 text-corporate-blue mb-4"></i>
+                <h3 class="text-corporate-navy font-serif text-2xl mb-3">Cultura</h3>
+                <p class="text-slate-600 text-sm leading-relaxed">Actuamos de acuerdo con nuestros valores éticos promoviendo el compromiso. Apoyamos acciones que contribuyan a mejorar el mundo empresarial, la sociedad y el medio ambiente.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ÁREAS DE PRÁCTICA INTERACTIVAS -->
+    <section id="practicas" class="py-24 bg-corporate-bg border-y border-slate-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-corporate-blue text-sm font-bold uppercase tracking-widest mb-4 block">Portafolio Interactivo</span>
+                <h2 class="text-3xl md:text-5xl font-serif text-corporate-navy">Áreas de Práctica</h2>
+                <p class="text-slate-500 mt-4 max-w-2xl mx-auto">Haga clic en cada área para desplegar la información y consultar con nuestra IA.</p>
+            </div>
+            <div id="practice-accordion" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- EQUIPO -->
+    <section id="equipo" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="text-center mb-16">
+            <span class="text-corporate-blue text-sm font-bold uppercase tracking-widest mb-4 block">Nuestra Gente</span>
+            <h2 class="text-3xl md:text-5xl font-serif text-corporate-navy">Equipo Legal</h2>
+            <p class="text-slate-500 mt-4">Socios y Asociados especializados en diversas áreas del derecho.</p>
+        </div>
+        <div id="lawyers-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
+    </section>
+
+    <!-- LIBROS Y LITERATURA LEGAL INTERACTIVA -->
+    <section id="libros" class="py-24 bg-corporate-navy text-white relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div class="relative order-2 md:order-1">
+                <img src="https://headrick.com.do/wp-content/uploads/2016/09/int-books.jpg" alt="Libros Headrick" class="rounded-lg shadow-2xl w-full border border-slate-700">
+                <div class="absolute -top-4 -left-4 bg-corporate-blue p-4 rounded-lg shadow-xl hidden md:block">
+                    <i data-lucide="book-open" class="w-8 h-8 text-white"></i>
+                </div>
+            </div>
+            <div class="order-1 md:order-2">
+                <span class="text-corporate-light text-sm font-bold uppercase tracking-widest mb-4 block">Literatura Legal</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-white mb-6 leading-tight">Obras y Publicaciones Académicas</h2>
+                <p class="text-slate-300 mb-4 leading-relaxed">En Headrick, nuestro compromiso con el desarrollo del derecho va más allá de la asesoría privada. Nuestros socios han autorado diversas obras jurídicas y artículos de referencia nacional.</p>
+                <p class="text-slate-300 mb-8 leading-relaxed">Colaboramos activamente con instituciones académicas como la Escuela Nacional de la Judicatura y universidades locales para publicar compendios jurídicos.</p>
+                
+                <button onclick="askAI('Literatura Legal y Libros')" class="inline-flex items-center gap-2 bg-white text-corporate-blue px-6 py-3 text-sm font-bold uppercase tracking-wider rounded-sm hover:bg-slate-100 transition-colors shadow-lg">
+                    Explorar Publicaciones con IA <i data-lucide="bot" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- INSIGHTS INTERACTIVOS -->
+    <section id="insights" class="py-24 bg-corporate-bg border-t border-slate-200">
+        <div class="max-w-5xl mx-auto px-6">
+            <div class="text-center mb-16">
+                <span class="text-corporate-blue text-sm font-bold uppercase tracking-widest mb-4 block">De Interés</span>
+                <h2 class="text-3xl md:text-5xl font-serif text-corporate-navy">Boletines y Artículos</h2>
+                <p class="text-slate-500 mt-4">Interactúe con nuestros documentos. Haga clic para ver el resumen.</p>
+            </div>
+            <div id="publications-accordion" class="space-y-4"></div>
+        </div>
+    </section>
+
+    <!-- CONTACTO Y MAPA -->
+    <section id="contacto" class="py-24 max-w-7xl mx-auto px-6">
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-corporate-blue text-sm font-bold uppercase tracking-widest mb-4 block">Contáctanos</span>
+                <h2 class="text-3xl md:text-4xl font-serif text-corporate-navy mb-8">¿Listo para hablar de su caso?</h2>
+                
+                <div class="space-y-6 mb-8">
+                    <div class="flex items-start gap-4">
+                        <div class="bg-corporate-blue/10 p-3 rounded-lg border border-corporate-blue/20"><i data-lucide="map-pin" class="w-5 h-5 text-corporate-blue"></i></div>
+                        <div>
+                            <h4 class="text-corporate-navy font-semibold">Oficina Principal</h4>
+                            <p class="text-slate-600 text-sm">Av. Tiradentes No. 44, Torre Forum, Piso 6, Santo Domingo, República Dominicana</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="bg-corporate-blue/10 p-3 rounded-lg border border-corporate-blue/20"><i data-lucide="phone" class="w-5 h-5 text-corporate-blue"></i></div>
+                        <div>
+                            <h4 class="text-corporate-navy font-semibold">Teléfono</h4>
+                            <p class="text-slate-600 text-sm">+1 (809) 473-4500</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="space-y-4">
+                    <input type="text" placeholder="Nombre completo" class="w-full bg-white border border-slate-300 rounded-sm px-4 py-3 text-corporate-navy text-sm outline-none focus:border-corporate-blue transition-colors">
+                    <input type="email" placeholder="Correo corporativo" class="w-full bg-white border border-slate-300 rounded-sm px-4 py-3 text-corporate-navy text-sm outline-none focus:border-corporate-blue transition-colors">
+                    <textarea placeholder="Asunto o descripción del caso" rows="3" class="w-full bg-white border border-slate-300 rounded-sm px-4 py-3 text-corporate-navy text-sm outline-none focus:border-corporate-blue transition-colors"></textarea>
+                    <button type="button" onclick="openChat()" class="w-full bg-corporate-blue text-white py-3 text-sm font-bold uppercase tracking-widest rounded-sm hover:bg-corporate-light transition-colors flex items-center justify-center gap-2">
+                        Precargar consulta con IA <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    </button>
+                </form>
+            </div>
+            <div class="w-full h-[600px] min-h-[400px] rounded-lg overflow-hidden border border-slate-200 shadow-xl">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3784.8292036956726!2d-69.9337156847003!3d18.4613850874404!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ea5620b81e77c17%3A0x3e6d4e3e7e9e1c79!2sTorre%20Forum!5e0!3m2!1ses!2sdo!4v1670000000000" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-corporate-navy text-slate-300 py-12 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-4 gap-12">
+            <div class="md:col-span-2">
+                <div class="bg-white p-2 inline-block rounded mb-4">
+                    <img src="https://i.pinimg.com/1200x/d5/2a/2d/d52a2d8f3602e7ac1564edb6bff0391b.jpg" alt="Headrick" class="h-12 logo-img">
+                </div>
+                <p class="text-slate-400 text-sm max-w-md">Tradición legal, visión global. Abogados en República Dominicana desde 1985.</p>
+            </div>
+            <div>
+                <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Asociaciones</h4>
+                <ul class="space-y-2 text-slate-400 text-xs">
+                    <li>CONEP</li>
+                    <li>AMCHAMDR</li>
+                    <li>AIRD</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white text-sm font-bold uppercase tracking-wider mb-4">Reconocimientos</h4>
+                <div class="flex flex-wrap gap-2 text-slate-500 text-xs">
+                    <span class="border border-slate-600 px-3 py-1 rounded">Chambers & Partners</span>
+                    <span class="border border-slate-600 px-3 py-1 rounded">The Legal 500</span>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 mt-12 pt-8 border-t border-slate-700 text-center">
+            <p class="text-slate-500 text-xs">© 2024 Copyright. HEADRICK RIZIK ÁLVAREZ & FERNÁNDEZ.</p>
+        </div>
+    </footer>
+
+    <!-- CHATBOT IA -->
+    <div id="chat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-lg h-[600px] rounded-2xl shadow-2xl flex flex-col border border-slate-200 relative">
+            <div class="p-4 border-b border-slate-200 flex justify-between items-center bg-corporate-blue rounded-t-2xl">
+                <div class="flex items-center gap-3">
+                    <div class="relative">
+                        <div class="w-10 h-10 bg-white rounded-full flex items-center justify-center text-corporate-blue"><i data-lucide="bot" class="w-5 h-5"></i></div>
+                        <span class="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-corporate-blue"></span>
+                    </div>
+                    <div>
+                        <h3 class="text-white font-semibold text-sm">Headrick AI Assistant</h3>
+                        <p class="text-green-400 text-xs flex items-center gap-1"><span class="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></span> En línea</p>
+                    </div>
+                </div>
+                <button onclick="closeChat()" class="text-slate-300 hover:text-white"><i data-lucide="x" class="w-6 h-6"></i></button>
+            </div>
+            <div id="chat-body" class="flex-1 p-4 overflow-y-auto space-y-4 chat-scroll bg-slate-50"></div>
+            <div class="p-4 border-t border-slate-200 flex items-center gap-2 bg-white rounded-b-2xl">
+                <input id="user-input" type="text" placeholder="Escriba su consulta legal..." class="flex-1 bg-slate-100 text-corporate-navy text-sm rounded-lg px-4 py-3 outline-none focus:ring-2 focus:ring-corporate-blue/50" onkeypress="handleEnter(event)">
+                <button onclick="sendMessage()" class="bg-corporate-blue text-white p-3 rounded-lg hover:bg-corporate-light transition-colors"><i data-lucide="send" class="w-5 h-5"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="openChat()" class="fixed bottom-8 right-8 z-40 bg-corporate-blue text-white rounded-full p-5 shadow-2xl shadow-corporate-blue/30 flex items-center gap-3 group hover:bg-corporate-light transition-colors">
+        <i data-lucide="message-circle" class="w-7 h-7"></i>
+        <span class="text-sm font-bold uppercase tracking-wider pr-2 hidden md:block">Habla con Headrick AI</span>
+    </button>
+
+    <script>
+        lucide.createIcons();
+        const chatBody = document.getElementById('chat-body');
+        const chatModal = document.getElementById('chat-modal');
+        let conversationState = { area: null, lawyer: null };
+
+        const practiceAreas = [
+            { title: "Fusiones y Adquisiciones (M&A)", desc: "Estructuración y ejecución de transacciones de compra y venta de empresas, debida diligencia, joint ventures y reestructuraciones corporativas.", lawyer: "Roberto Rizik", aiPrompt: "Fusiones y Adquisiciones" },
+            { title: "Propiedad Intelectual", desc: "Registro de marcas, patentes y derechos de autor ante la ONAPI. Defensa de activos intangibles y gestión de infracciones.", lawyer: "Mary Fernández", aiPrompt: "Propiedad Intelectual" },
+            { title: "Litigios y Arbitraje", desc: "Representación en disputas comerciales complejas, procesos de arbitraje local e internacional, y métodos alternativos de resolución de conflictos.", lawyer: "Francisco Álvarez", aiPrompt: "Litigios y Arbitraje" },
+            { title: "Derecho Laboral", desc: "Asesoría en contratos, despidos, reglamentos internos, seguridad social y disputas laborales ante el Ministerio de Trabajo.", lawyer: "Tomás Hernández Metz", aiPrompt: "Derecho Laboral" },
+            { title: "Derecho Fiscal y Tributario", desc: "Planificación fiscal, defensa en procesos de fiscalización de la DGII, impuestos corporativos y litigation tributario.", lawyer: "Marisol Vicens", aiPrompt: "Derecho Fiscal y Tributario" },
+            { title: "Inmobiliaria y Turismo", desc: "Due diligence inmobiliario, estructuración de fideicomisos para proyectos turísticos, contratos de construcción y condominios.", lawyer: "Sarah De León", aiPrompt: "Inmobiliaria y Turismo" }
+        ];
+
+        const publications = [
+            { title: "Registro del Responsable del Cumplimiento de las Obligaciones Tributarias", url: "https://headrick.com.do/wp-content/uploads/2024/11/Registro-del-Responsable-del-Cumplimiento-de-las-Obligaciones-Tributarias-2.pdf", type: "Boletín Tributario", lang: "Español", aiSummary: "Este documento detalla los nuevos requerimientos de la DGII para el registro formal del responsable de cumplimiento tributario en las empresas, abarcando plazos y sanciones." },
+            { title: "Revista Mercado: Poder Abogados de República Dominicana", url: "https://headrick.com.do/wp-content/uploads/2022/09/Power-Lawyers-de-Republica-Dominicana.pdf", type: "Reconocimiento", lang: "Español", aiSummary: "Un análisis de la revista Mercado sobre los abogados más influyentes del país, destacando la participación de los socios de Headrick en el panorama legal corporativo." },
+            { title: "Ley N° 47-20 sobre alianzas público-privadas", url: "https://headrick.com.do/wp-content/uploads/2020/03/Newsletter-Law-No.-47-20-on-Public-Private-Alliances-00823598xA22EA.pdf", type: "Boletín Legal", lang: "Inglés", aiSummary: "Análisis del marco regulatorio para las APPs en República Dominicana, explicando cómo los inversionistas privados pueden participar en proyectos de infraestructura estatal." },
+            { title: "La suspensión del contrato de trabajo en tiempos de pandemia", url: "https://headrick.com.do/wp-content/uploads/2020/03/HRAF-Boletin-Informativo.-La-suspensión-del-contrato-de-trabajo-en-tiempos-de-pandemia.pdf", type: "Boletín Laboral", lang: "Español", aiSummary: "Análisis detallado de los mecanismos legales disponibles para suspender contratos laborales bajo el Código de Trabajo dominicano en escenarios de fuerza mayor." }
+        ];
+
+        const lawyers = [
+            { name: "Roberto Rizik", role: "Socio Fundador", img: "https://headrick.com.do/wp-content/uploads/2016/09/Roberto-Rizik-peq.jpg", email: "rrizik@headrick.com.do" },
+            { name: "Francisco Álvarez", role: "Socio Fundador", img: "https://headrick.com.do/wp-content/uploads/2016/09/FAV-peq.png", email: "falvarez@headrick.com.do" },
+            { name: "Mary Fernández", role: "Socia Fundadora", img: "https://headrick.com.do/wp-content/uploads/2016/09/MF-peq.png", email: "mfernandez@headrick.com.do" },
+            { name: "Marisol Vicens", role: "Socia Principal", img: "https://headrick.com.do/wp-content/uploads/2016/09/MVB_Peq.png", email: "mvicens@headrick.com.do" },
+            { name: "Sarah De León", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/sarah-peq.png", email: "sdeleon@headrick.com.do" },
+            { name: "Tomás Hernández Metz", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/ANFP1718.png", email: "thernandez@headrick.com.do" },
+            { name: "Jaime Senior", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/JSF-small.png", email: "jsenior@headrick.com.do" },
+            { name: "Julio Camejo", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/JC-peq-3.png", email: "jcamejo@headrick.com.do" },
+            { name: "Annalisa Jáquez Núñez", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/AJN_peq-1.png", email: "ajaquez@headrick.com.do" },
+            { name: "Eileen Jiménez Cantisano", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/EileenJimenez_peq.jpg", email: "ejimenez@headrick.com.do" },
+            { name: "Manuel Madera Acosta", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/th-profile-_0013_mmadera.jpg", email: "mmadera@headrick.com.do" },
+            { name: "Juan José Espaillat Álvarez", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/05/juan-jose-peq-2.png", email: "jespaillat@headrick.com.do" }
+        ];
+
+        const lawyersGrid = document.getElementById('lawyers-grid');
+        lawyers.forEach(lawyer => {
+            lawyersGrid.innerHTML += `
+                <div class="lawyer-card text-center group cursor-pointer bg-white p-4 rounded-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                    <div class="relative overflow-hidden rounded-lg mb-4 border border-slate-100">
+                        <img src="${lawyer.img}" alt="${lawyer.name}" class="w-full h-72 object-cover">
+                        <div class="absolute inset-0 bg-corporate-blue/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <a href="mailto:${lawyer.email}" class="text-white text-xs font-bold flex items-center gap-2 border border-white px-4 py-2 rounded-full bg-corporate-blue/80"><i data-lucide="mail" class="w-3 h-3"></i> Contactar</a>
+                        </div>
+                    </div>
+                    <h3 class="text-corporate-navy font-medium text-lg group-hover:text-corporate-blue transition-colors">${lawyer.name}</h3>
+                    <p class="text-slate-500 text-sm">${lawyer.role}</p>
+                </div>
+            `;
+        });
+
+        const practiceAccordion = document.getElementById('practice-accordion');
+        practiceAreas.forEach(area => {
+            practiceAccordion.innerHTML += `
+                <div class="accordion-item bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full p-6 flex justify-between items-center text-left hover:bg-slate-50 transition-colors">
+                        <h3 class="text-lg font-medium text-corporate-navy">${area.title}</h3>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-corporate-blue chevron"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <p class="text-slate-600 text-sm leading-relaxed mb-4">${area.desc}</p>
+                        <div class="flex items-center justify-between flex-wrap gap-4 bg-slate-50 p-4 rounded-lg border border-slate-100">
+                            <div class="flex items-center gap-2 text-sm text-slate-700">
+                                <i data-lucide="user-check" class="w-4 h-4 text-corporate-blue"></i>
+                                <span>Especialista: <strong class="text-corporate-navy">${area.lawyer}</strong></span>
+                            </div>
+                            <button onclick="askAI('${area.aiPrompt}')" class="bg-corporate-blue text-white px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-corporate-light transition-colors flex items-center gap-2">
+                                <i data-lucide="bot" class="w-4 h-4"></i> Consultar sobre esto
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        const pubsAccordion = document.getElementById('publications-accordion');
+        publications.forEach(pub => {
+            pubsAccordion.innerHTML += `
+                <div class="accordion-item bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+                    <button onclick="toggleAccordion(this)" class="w-full p-6 flex justify-between items-center text-left hover:bg-slate-50 transition-colors">
+                        <div class="flex items-center gap-3">
+                            <i data-lucide="file-text" class="w-5 h-5 text-corporate-blue"></i>
+                            <h3 class="font-medium text-corporate-navy">${pub.title}</h3>
+                        </div>
+                        <i data-lucide="chevron-down" class="w-5 h-5 text-corporate-blue chevron"></i>
+                    </button>
+                    <div class="accordion-content px-6">
+                        <div class="flex items-start gap-3 bg-slate-50 p-4 rounded-lg border border-slate-200 mb-4">
+                            <div class="bg-corporate-blue text-white p-2 rounded-full flex-shrink-0">
+                                <i data-lucide="bot" class="w-4 h-4"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs font-bold text-corporate-blue mb-1">IA Headrick resume:</p>
+                                <p class="text-slate-600 text-sm leading-relaxed">${pub.aiSummary}</p>
+                            </div>
+                        </div>
+                        <a href="${pub.url}" target="_blank" class="inline-flex items-center gap-2 bg-corporate-blue text-white px-4 py-2 text-xs font-bold uppercase tracking-wider rounded-sm hover:bg-corporate-light transition-colors">
+                            Ver PDF Original (${pub.lang}) <i data-lucide="external-link" class="w-3 h-3"></i>
+                        </a>
+                    </div>
+                </div>
+            `;
+        });
+
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            const isActive = item.classList.contains('active');
+            document.querySelectorAll('.accordion-item').forEach(i => i.classList.remove('active'));
+            if (!isActive) {
+                item.classList.add('active');
+            }
+            lucide.createIcons();
+        }
+
+        // LÓGICA DEL CHATBOT ENRIQUECIDA
+        const legalDB = {
+            "ma": { 
+                keywords: ["fusion", "adquisicion", "compra", "venta de empresa", "ma", "transaccion"], 
+                lawyer: "Roberto Rizik", 
+                area: "Fusiones y Adquisiciones (M&A)",
+                docs: [
+                    { title: "Headrick asesora a Blackstone en adquisición de Cirsa", url: "https://headrick.com.do/wp-content/uploads/2018/05/Headrick-asesora-a-Blackstone-en-su-reciente-adquisición-de-Cirsa-Gaming-Corp.pdf" },
+                    { title: "Transmisión del contrato de trabajo en M&A (Artículo)", url: "https://headrick.com.do/transmision-contrato-trabajo/" }
+                ]
+            },
+            "ip": { 
+                keywords: ["marca", "patente", "onapi", "intelectual", "derechos de autor", "software", "registro"], 
+                lawyer: "Mary Fernández", 
+                area: "Propiedad Intelectual",
+                docs: [
+                    { title: "ONAPI: Avanzando hacia la reapertura", url: "https://headrick.com.do/wp-content/uploads/2020/04/ONAPI-Moving-Forward-to-Reopening.pdf" }
+                ]
+            },
+            "litigios": { 
+                keywords: ["litigio", "demanda", "arbitraje", "juicio", "conflicto", "mediacion", "disputa"], 
+                lawyer: "Francisco Álvarez", 
+                area: "Litigios y Arbitraje",
+                docs: [
+                    { title: "El Tribunal Arbitral de Deportes (Artículo)", url: "https://headrick.com.do/tribunal-arbitral-deportes/" }
+                ]
+            },
+            "laboral": { 
+                keywords: ["laboral", "despido", "empleado", "seguridad social", "trabajo", "nominas", "pension"], 
+                lawyer: "Tomás Hernández Metz", 
+                area: "Derecho Laboral",
+                docs: [
+                    { title: "La suspensión del contrato de trabajo en pandemia", url: "https://headrick.com.do/wp-content/uploads/2020/03/HRAF-Boletin-Informativo.-La-suspensión-del-contrato-de-trabajo-en-tiempos-de-pandemia.pdf" },
+                    { title: "Las cláusulas de no competencia (Artículo)", url: "https://headrick.com.do/clausulas-no-competencia/" }
+                ]
+            },
+            "fiscal": { 
+                keywords: ["fiscal", "tributario", "impuestos", "dgii", "tax", "iva", "itbis"], 
+                lawyer: "Marisol Vicens", 
+                area: "Derecho Fiscal y Tributario",
+                docs: [
+                    { title: "Registro del Responsable Tributario", url: "https://headrick.com.do/wp-content/uploads/2024/11/Registro-del-Responsable-del-Cumplimiento-de-las-Obligaciones-Tributarias-2.pdf" },
+                    { title: "Ley 51-23 Fiscalización Tributaria", url: "https://headrick.com.do/wp-content/uploads/2023/08/Newsletter-Ley-tratamiento-especial-transitorio-de-fiscalizacion-gestion-y-recuperacion-de-deuda-tributaria-01010492-2xA22EA-002-0028.pdf" }
+                ]
+            },
+            "inmobiliario": { 
+                keywords: ["inmobiliario", "terreno", "turismo", "construccion", "obra", "propiedad horizontal", "inmueble"], 
+                lawyer: "Sarah De León", 
+                area: "Derecho Inmobiliario y Turismo",
+                docs: [
+                    { title: "Adquisición de parques eólicos dominicanos", url: "https://headrick.com.do/wp-content/uploads/2022/02/Latin-Lawyer-Several-firms-in-Dominican-wind-farm-acquisition.pdf" },
+                    { title: "Contrato compraventa de emisiones de carbono (Artículo)", url: "https://headrick.com.do/principales-aspectos-contrato-compraventa/" }
+                ]
+            }
+        };
+
+        const literatureKeywords = ["literatura", "libros", "publicaciones", "articulos", "obras", "escribir", "autores"];
+        const literatureResponse = `
+            <strong>📚 Literatura Legal y Publicaciones Académicas</strong><br>
+            Nuestros socios han autorado diversas obras fundamentales para el derecho dominicano. A continuación, le presento nuestro repositorio de libros y artículos destacados:<br><br>
+            
+            <div class="bg-slate-100 p-3 rounded mb-2 border-l-4 border-corporate-blue">
+                <strong>📖 Compendio Jurídico de Headrick</strong><br>
+                <span class="text-xs text-slate-500">Colaboración con la Escuela Nacional de la Judicatura (ENJ).</span>
+            </div>
+            
+            <div class="bg-slate-100 p-3 rounded mb-2 border-l-4 border-corporate-blue">
+                <strong>📖 Regulación y Legislación del Sector Eléctrico Dominicano</strong><br>
+                <a href="http://www.headrick.com.do/docs/en/regulacion_y_legislacion_del_sector_electrico_dominicano.doc" target="_blank" class="text-xs text-corporate-blue underline">Ver Documento</a>
+            </div>
+            
+            <br><strong>📄 Artículos de Interés Legal:</strong>
+            <div class="mt-2 space-y-2">
+                <a href="https://headrick.com.do/transmision-contrato-trabajo/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> La transmisión del contrato de trabajo en M&A (Tomás Hernández)
+                </a>
+                <a href="https://headrick.com.do/clausulas-no-competencia/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Cláusulas de no competencia (Marisol Vicens)
+                </a>
+                <a href="https://headrick.com.do/tribunal-arbitral-deportes/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> El Tribunal Arbitral de Deportes (Manuel Madera)
+                </a>
+                <a href="https://headrick.com.do/nueva-ley-lavado-activos/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Nueva Ley de Lavado de Activos (Sarah De León)
+                </a>
+                <a href="https://headrick.com.do/derrame-petroleo/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
+                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Derrame de petróleo y Medioambiente (Eileen Jiménez)
+                </a>
+            </div>
+            <br>¿Le gustaría agendar una consulta con alguno de nuestros autores?
+        `;
+
+        const firmKnowledge = ["historia", "quienes son", "fundada", "1985", "valores", "filosofia", "mision", "vision", "cultura"];
+
+        function openChat() {
+            chatModal.classList.remove('hidden');
+            chatModal.classList.add('flex');
+            if (chatBody.innerHTML === '') {
+                startConversation();
+            }
+        }
+        function closeChat() {
+            chatModal.classList.add('hidden');
+            chatModal.classList.remove('flex');
+        }
+        function addMessage(text, sender, isHtml = false) {
+            const div = document.createElement('div');
+            div.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            const innerDiv = document.createElement('div');
+            innerDiv.className = `${sender === 'user' ? 'bg-corporate-blue text-white' : 'bg-white text-slate-700 border border-slate-200'} text-sm px-4 py-3 rounded-lg max-w-[85%] shadow-sm`;
+            if (isHtml) { innerDiv.innerHTML = text; } else { innerDiv.textContent = text; }
+            div.appendChild(innerDiv);
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            lucide.createIcons();
+        }
+        function showTyping() {
+            const div = document.createElement('div');
+            div.className = 'flex justify-start';
+            div.id = 'typing-indicator';
+            div.innerHTML = `<div class="bg-white text-slate-400 text-sm px-4 py-3 rounded-lg shadow-sm border border-slate-200 flex gap-1"><span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce"></span><span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></span><span class="w-2 h-2 bg-slate-400 rounded-full animate-bounce" style="animation-delay: 0.4s"></span></div>`;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+        function removeTyping() {
+            const typing = document.getElementById('typing-indicator');
+            if (typing) typing.remove();
+        }
+        function startConversation() {
+            setTimeout(() => {
+                addMessage("Buen día. Soy Headrick AI. He sido entrenada con los datos de nuestra firma. Puedo ofrecerle documentos relativos a cada área legal, libros, o conectarle con un socio especialista. ¿En qué le puedo ayudar?");
+            }, 300);
+        }
+        function askAI(topic) {
+            openChat();
+            document.getElementById('user-input').value = topic;
+            sendMessage();
+        }
+        function sendMessage() {
+            const inputField = document.getElementById('user-input');
+            const text = inputField.value.trim();
+            if (!text) return;
+            addMessage(text, 'user');
+            inputField.value = '';
+            showTyping();
+            setTimeout(() => {
+                removeTyping();
+                processLegalQuery(text);
+            }, 1200);
+        }
+        function handleEnter(e) { if (e.key === 'Enter') sendMessage(); }
+
+        function processLegalQuery(text) {
+            const lowerText = text.toLowerCase();
+
+            if (literatureKeywords.some(kw => lowerText.includes(kw))) {
+                addMessage(literatureResponse, 'bot', true);
+                setTimeout(() => showBookingOptions(), 500);
+                return;
+            }
+
+            if (firmKnowledge.some(kw => lowerText.includes(kw))) {
+                addMessage("Headrick fue fundada en 1985 por William C. Headrick, Roberto Rizik, Francisco Álvarez y Mary Fernández. Somos una firma vanguardista, una de las primeras en alojar socios no familiares. Nuestra misión es ofrecer asesoramiento con los más altos niveles de fiabilidad, rapidez y ética. ¿Le gustaría conocer a alguno de nuestros socios principales o agendar una consulta?", 'bot', true);
+                return;
+            }
+
+            let foundArea = null;
+            for (const key in legalDB) {
+                const data = legalDB[key];
+                if (data.keywords.some(kw => lowerText.includes(kw))) {
+                    foundArea = data;
+                    break;
+                }
+            }
+
+            if (foundArea) {
+                conversationState.area = foundArea.area;
+                conversationState.lawyer = foundArea.lawyer;
+                
+                let docsHtml = "";
+                if (foundArea.docs && foundArea.docs.length > 0) {
+                    docsHtml = `<br><br><strong>📄 Documentos relacionados que pueden interesarle:</strong><div class="mt-2 space-y-2">`;
+                    foundArea.docs.forEach(doc => {
+                        docsHtml += `<a href="${doc.url}" target="_blank" class="block bg-slate-100 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> ${doc.title}</a>`;
+                    });
+                    docsHtml += `</div>`;
+                }
+
+                const response = `He analizado su consulta. Su caso encaja en nuestro departamento de <strong>${foundArea.area}</strong>. Para asegurar el mejor resultado, le asignaré a nuestro equipo liderado por <strong>${foundArea.lawyer}</strong>.${docsHtml}<br><br>¿Le gustaría agendar una consulta inicial de 30 minutos con él/ella?`;
+                
+                addMessage(response, 'bot', true);
+                setTimeout(() => showBookingOptions(), 500);
+            } else {
+                addMessage("Entiendo. Para ofrecerle la mejor asesoría, ¿podría brindarme un poco más de detalle sobre su situación legal? Mencione si está relacionado con fusiones, marcas, conflictos laborales, litigios, impuestos, bienes raíces, o si desea ver nuestros libros y publicaciones.");
+            }
+        }
+
+        function showBookingOptions() {
+            const div = document.createElement('div');
+            div.className = 'flex justify-start w-full';
+            div.innerHTML = `
+                <div class="bg-white border border-slate-200 p-4 rounded-lg w-full space-y-3 shadow-sm">
+                    <p class="text-xs text-slate-500 mb-2">Seleccione una opción para agendar:</p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="bookMeeting('Lunes 10:00 AM')" class="bg-slate-100 hover:bg-corporate-blue hover:text-white text-corporate-navy text-xs py-2 rounded transition-colors flex items-center justify-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> Lunes 10:00 AM</button>
+                        <button onclick="bookMeeting('Martes 3:00 PM')" class="bg-slate-100 hover:bg-corporate-blue hover:text-white text-corporate-navy text-xs py-2 rounded transition-colors flex items-center justify-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> Martes 3:00 PM</button>
+                        <button onclick="bookMeeting('Miércoles 11:30 AM')" class="bg-slate-100 hover:bg-corporate-blue hover:text-white text-corporate-navy text-xs py-2 rounded transition-colors flex items-center justify-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> Miércoles 11:30 AM</button>
+                        <button onclick="bookMeeting('Jueves 4:00 PM')" class="bg-slate-100 hover:bg-corporate-blue hover:text-white text-corporate-navy text-xs py-2 rounded transition-colors flex items-center justify-center gap-1"><i data-lucide="calendar" class="w-3 h-3"></i> Jueves 4:00 PM</button>
+                    </div>
+                </div>
+            `;
+            chatBody.appendChild(div);
+            chatBody.scrollTop = chatBody.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function bookMeeting(time) {
+            addMessage(`Perfecto, he seleccionado el horario: ${time}.`, 'user');
+            showTyping();
+            setTimeout(() => {
+                removeTyping();
+                const confirmation = `✅ Cita confirmada con éxito.<br><br>Usted tiene una consulta inicial agendada para <strong>${time}</strong> con ${conversationState.lawyer || "nuestro equipo"}.<br><br>Recibirá un correo con el enlace de la reunión y un formulario de precarga.`;
+                addMessage(confirmation, 'bot', true);
+                conversationState = { area: null, lawyer: null };
+            }, 1500);
+        }
+
+        lucide.createIcons();
+    </script>
+</body>
+</html>
