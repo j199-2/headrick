@@ -10,17 +10,9 @@
             theme: {
                 extend: {
                     colors: {
-                        corporate: {
-                            blue: '#1a3b6d',      // Azul Marino Headrick
-                            light: '#3b82f6',     // Azul más claro
-                            bg: '#f8fafc',        // Fondo grisáceo muy claro
-                            navy: '#0f2540',      // Azul oscuro para texto
-                        }
+                        corporate: { blue: '#1a3b6d', light: '#3b82f6', bg: '#f8fafc', navy: '#0f2540' }
                     },
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        serif: ['Playfair Display', 'serif'],
-                    }
+                    fontFamily: { sans: ['Inter', 'sans-serif'], serif: ['Playfair Display', 'serif'] }
                 }
             }
         }
@@ -37,7 +29,6 @@
         .chat-scroll::-webkit-scrollbar-track { background: #f1f5f9; }
         .chat-scroll::-webkit-scrollbar-thumb { background: #1a3b6d; border-radius: 2px; }
         
-        /* Animación Acordeón */
         .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.4s ease-out; }
         .accordion-item.active .accordion-content { max-height: 1000px; padding-top: 1rem; padding-bottom: 1.5rem; }
         .accordion-item.active .chevron { transform: rotate(180deg); }
@@ -45,16 +36,21 @@
 
         .lawyer-card img { filter: grayscale(100%); transition: filter 0.4s ease; }
         .lawyer-card:hover img { filter: grayscale(0%); }
+        .lawyer-card { transition: transform 0.3s ease; }
+        .lawyer-card:hover { transform: translateY(-5px); }
+        
         .nav-link { position: relative; }
         .nav-link::after { content: ''; position: absolute; width: 0; height: 2px; bottom: -4px; left: 0; background-color: #1a3b6d; transition: width 0.3s; }
         .nav-link:hover::after { width: 100%; }
         
         .logo-img { object-fit: contain; }
+        .modal-scale { animation: scaleIn 0.3s ease-out forwards; }
+        @keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
     </style>
 </head>
 <body class="bg-white text-slate-700 selection:bg-corporate-blue/20 selection:text-corporate-blue">
 
-    <!-- NAVBAR (Ajustada para que no tape el contenido) -->
+    <!-- NAVBAR -->
     <nav class="fixed top-0 w-full z-40 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm py-3">
         <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
             <a href="#inicio" class="flex items-center gap-3">
@@ -74,7 +70,7 @@
         </div>
     </nav>
 
-    <!-- HERO (Ajustado con pt-24 para que el logo no sea tapado por la cabecera) -->
+    <!-- HERO -->
     <header id="inicio" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 pb-12">
         <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://headrick.com.do/wp-content/themes/headrick/img/landingpic-md.jpg');"></div>
         <div class="absolute inset-0 bg-gradient-to-b from-corporate-blue/50 via-corporate-blue/30 to-corporate-blue/70 z-10"></div>
@@ -149,7 +145,7 @@
         <div class="text-center mb-16">
             <span class="text-corporate-blue text-sm font-bold uppercase tracking-widest mb-4 block">Nuestra Gente</span>
             <h2 class="text-3xl md:text-5xl font-serif text-corporate-navy">Equipo Legal</h2>
-            <p class="text-slate-500 mt-4">Socios y Asociados especializados en diversas áreas del derecho.</p>
+            <p class="text-slate-500 mt-4">Haga clic en un miembro del equipo para ver su perfil detallado y contacto.</p>
         </div>
         <div id="lawyers-grid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8"></div>
     </section>
@@ -257,6 +253,38 @@
         </div>
     </footer>
 
+    <!-- MODAL PERFIL ABOGADO (NUEVO) -->
+    <div id="lawyer-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+        <div class="bg-white w-full max-w-3xl rounded-2xl shadow-2xl flex flex-col md:flex-row overflow-hidden relative max-h-[90vh] modal-scale">
+            <button onclick="closeLawyerModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-700 z-10 bg-white/80 rounded-full p-1 transition-colors">
+                <i data-lucide="x" class="w-6 h-6"></i>
+            </button>
+            <div class="w-full md:w-1/3 bg-slate-100 flex items-center justify-center p-6 border-r border-slate-200">
+                <img id="modal-lawyer-img" src="" alt="" class="w-full h-full max-h-[300px] md:max-h-none object-cover rounded-lg shadow-md">
+            </div>
+            <div class="w-full md:w-2/3 p-8 overflow-y-auto chat-scroll">
+                <span id="modal-lawyer-role" class="text-corporate-blue text-xs font-bold uppercase tracking-widest"></span>
+                <h3 id="modal-lawyer-name" class="text-3xl font-serif text-corporate-navy mt-2 mb-4"></h3>
+                
+                <div id="modal-lawyer-bio" class="text-slate-600 text-sm leading-relaxed mb-6 space-y-3"></div>
+                
+                <div class="border-t border-slate-200 pt-4 space-y-3">
+                    <a id="modal-lawyer-email" href="#" class="flex items-center gap-3 text-slate-700 hover:text-corporate-blue transition-colors">
+                        <div class="bg-corporate-blue/10 p-2 rounded-lg"><i data-lucide="mail" class="w-4 h-4 text-corporate-blue"></i></div>
+                        <span id="modal-email-text" class="text-sm"></span>
+                    </a>
+                    <div class="flex items-center gap-3 text-slate-700">
+                        <div class="bg-corporate-blue/10 p-2 rounded-lg"><i data-lucide="phone" class="w-4 h-4 text-corporate-blue"></i></div>
+                        <span class="text-sm">+1 (809) 473-4500</span>
+                    </div>
+                </div>
+                <button onclick="askAIMeeting()" class="mt-6 w-full bg-corporate-blue text-white py-3 text-sm font-bold uppercase tracking-widest rounded-sm hover:bg-corporate-light transition-colors flex items-center justify-center gap-2">
+                    Consultar disponibilidad con IA <i data-lucide="bot" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
     <!-- CHATBOT IA -->
     <div id="chat-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4">
         <div class="bg-white w-full max-w-lg h-[600px] rounded-2xl shadow-2xl flex flex-col border border-slate-200 relative">
@@ -290,7 +318,9 @@
         lucide.createIcons();
         const chatBody = document.getElementById('chat-body');
         const chatModal = document.getElementById('chat-modal');
+        const lawyerModal = document.getElementById('lawyer-modal');
         let conversationState = { area: null, lawyer: null };
+        let currentModalLawyer = null;
 
         const practiceAreas = [
             { title: "Fusiones y Adquisiciones (M&A)", desc: "Estructuración y ejecución de transacciones de compra y venta de empresas, debida diligencia, joint ventures y reestructuraciones corporativas.", lawyer: "Roberto Rizik", aiPrompt: "Fusiones y Adquisiciones" },
@@ -308,29 +338,31 @@
             { title: "La suspensión del contrato de trabajo en tiempos de pandemia", url: "https://headrick.com.do/wp-content/uploads/2020/03/HRAF-Boletin-Informativo.-La-suspensión-del-contrato-de-trabajo-en-tiempos-de-pandemia.pdf", type: "Boletín Laboral", lang: "Español", aiSummary: "Análisis detallado de los mecanismos legales disponibles para suspender contratos laborales bajo el Código de Trabajo dominicano en escenarios de fuerza mayor." }
         ];
 
+        // DATA DE ABOGADOS CON BIOGRAFÍAS
         const lawyers = [
-            { name: "Roberto Rizik", role: "Socio Fundador", img: "https://headrick.com.do/wp-content/uploads/2016/09/Roberto-Rizik-peq.jpg", email: "rrizik@headrick.com.do" },
-            { name: "Francisco Álvarez", role: "Socio Fundador", img: "https://headrick.com.do/wp-content/uploads/2016/09/FAV-peq.png", email: "falvarez@headrick.com.do" },
-            { name: "Mary Fernández", role: "Socia Fundadora", img: "https://headrick.com.do/wp-content/uploads/2016/09/MF-peq.png", email: "mfernandez@headrick.com.do" },
-            { name: "Marisol Vicens", role: "Socia Principal", img: "https://headrick.com.do/wp-content/uploads/2016/09/MVB_Peq.png", email: "mvicens@headrick.com.do" },
-            { name: "Sarah De León", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/sarah-peq.png", email: "sdeleon@headrick.com.do" },
-            { name: "Tomás Hernández Metz", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/ANFP1718.png", email: "thernandez@headrick.com.do" },
-            { name: "Jaime Senior", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/JSF-small.png", email: "jsenior@headrick.com.do" },
-            { name: "Julio Camejo", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/JC-peq-3.png", email: "jcamejo@headrick.com.do" },
-            { name: "Annalisa Jáquez Núñez", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/AJN_peq-1.png", email: "ajaquez@headrick.com.do" },
-            { name: "Eileen Jiménez Cantisano", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/EileenJimenez_peq.jpg", email: "ejimenez@headrick.com.do" },
-            { name: "Manuel Madera Acosta", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/th-profile-_0013_mmadera.jpg", email: "mmadera@headrick.com.do" },
-            { name: "Juan José Espaillat Álvarez", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/05/juan-jose-peq-2.png", email: "jespaillat@headrick.com.do" }
+            { name: "Roberto Rizik", role: "Socio Fundador", img: "https://headrick.com.do/wp-content/uploads/2016/09/Roberto-Rizik-peq.jpg", email: "rrizik@headrick.com.do", bio: "Roberto Rizik es Socio Fundador de la firma. Cuenta con vasta experiencia en Derecho Corporativo, Comercial y Fusiones y Adquisiciones (M&A). Ha asesorado a numerosas empresas multinacionales en su establecimiento y operaciones en la República Dominicana. Es reconocido internacionalmente por su liderazgo en transacciones complejas." },
+            { name: "Francisco Álvarez", role: "Socio Fundador", img: "https://headrick.com.do/wp-content/uploads/2016/09/FAV-peq.png", email: "falvarez@headrick.com.do", bio: "Francisco Álvarez es Socio Fundador y dirige el departamento de Litigios y Arbitraje. Su práctica se enfoca en resolución de conflictos comerciales, arbitraje internacional y derecho constitucional. Ha representado a clientes en casos de alta relevancia nacional ante la Suprema Corte de Justicia." },
+            { name: "Mary Fernández", role: "Socia Fundadora", img: "https://headrick.com.do/wp-content/uploads/2016/09/MF-peq.png", email: "mfernandez@headrick.com.do", bio: "Mary Fernández es Socia Fundadora y líder en Propiedad Intelectual y Reestructuraciones. Ha sido presidenta de la Cámara de Comercio Americana (AMCHAMDR) y es miembro activo de FINJUS. Es reconocida por su trabajo en lavado de activos y cumplimiento regulatorio." },
+            { name: "Marisol Vicens", role: "Socia Principal", img: "https://headrick.com.do/wp-content/uploads/2016/09/MVB_Peq.png", email: "mvicens@headrick.com.do", bio: "Marisol Vicens es Socia Principal de la firma, especialista en Derecho Fiscal, Tributario y Sector Eléctrico. Es asesora legal de la AIRD y miembro de la Junta Directiva del CONEP. Tiene una trayectoria destacada en planificación fiscal y litigios tributarios ante la DGII." },
+            { name: "Sarah De León", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/sarah-peq.png", email: "sdeleon@headrick.com.do", bio: "Sarah De León es Socia de la firma, enfocada en Derecho Inmobiliario, Turismo y Lavado de Activos. Ha asesorado a desarrolladores inmobiliarios en proyectos de gran escala y zonas francas. Es experta en la Ley 155-17 contra el Lavado de Activos." },
+            { name: "Tomás Hernández Metz", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/ANFP1718.png", email: "thernandez@headrick.com.do", bio: "Tomás Hernández Metz es Socio del departamento de Derecho Laboral y Seguridad Social. Cuenta con amplia experiencia en litigios laborales, negociación de convenios colectivos y auditorías laborales. Ha escrito numerosos artículos sobre la transmisión de contratos en M&A." },
+            { name: "Jaime Senior", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/JSF-small.png", email: "jsenior@headrick.com.do", bio: "Jaime Senior es Socio de la firma, especializándose en Derecho Bancario, Financiero y Mercado de Valores. Asesora a instituciones bancarias locales e internacionales en estructuración de créditos sindicados y cumplimiento regulatorio ante la Superintendencia de Bancos." },
+            { name: "Julio Camejo", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/JC-peq-3.png", email: "jcamejo@headrick.com.do", bio: "Julio Camejo es Socio de la firma, con práctica en Derecho Corporativo y Mercantil. Se ha destacado en la estructuración de vehicles de inversión y asesoría a empresas extranjeras que establecen operaciones en el país bajo el régimen de zonas francas." },
+            { name: "Annalisa Jáquez Núñez", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/AJN_peq-1.png", email: "ajaquez@headrick.com.do", bio: "Annalisa Jáquez Núñez es Socia, especialista en Derecho Ambiental y Contratos de Compraventa de Carbono. Su práctica incluye la obtención de permisos ambientales para proyectos de infraestructura y energías renovables." },
+            { name: "Eileen Jiménez Cantisano", role: "Socia", img: "https://headrick.com.do/wp-content/uploads/2016/09/EileenJimenez_peq.jpg", email: "ejimenez@headrick.com.do", bio: "Eileen Jiménez Cantisano es Socia de la firma. Se enfoca en litigios ambientales, responsabilidad civil por daños al medioambiente y derecho administrativo. Ha representado a clientes en disputas por derrames de petróleo y otros incidentes ecológicos." },
+            { name: "Manuel Madera Acosta", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/09/th-profile-_0013_mmadera.jpg", email: "mmadera@headrick.com.do", bio: "Manuel Madera Acosta fue Socio de la firma, pionero en arbitraje comercial y deportivo en la República Dominicana. Su legado incluye la authoría de obras sobre el Tribunal Arbitral de Deportes y la resolución alternativa de conflictos." },
+            { name: "Juan José Espaillat Álvarez", role: "Socio", img: "https://headrick.com.do/wp-content/uploads/2016/05/juan-jose-peq-2.png", email: "jespaillat@headrick.com.do", bio: "Juan José Espaillat Álvarez es Socio de la firma, especialista en Derecho Inmobiliario y Registro. Cuenta con gran experiencia en derecho notarial, estructuración de fideicomisos inmobiliarios y resolución de conflictos de límites y propiedad." }
         ];
 
+        // RENDER ABOGADOS (CON ONCLICK PARA ABRIR MODAL)
         const lawyersGrid = document.getElementById('lawyers-grid');
-        lawyers.forEach(lawyer => {
+        lawyers.forEach((lawyer, index) => {
             lawyersGrid.innerHTML += `
-                <div class="lawyer-card text-center group cursor-pointer bg-white p-4 rounded-lg border border-slate-200 hover:shadow-xl transition-shadow">
+                <div onclick="openLawyerModal(${index})" class="lawyer-card text-center group cursor-pointer bg-white p-4 rounded-lg border border-slate-200 hover:shadow-xl transition-all">
                     <div class="relative overflow-hidden rounded-lg mb-4 border border-slate-100">
                         <img src="${lawyer.img}" alt="${lawyer.name}" class="w-full h-72 object-cover">
-                        <div class="absolute inset-0 bg-corporate-blue/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                            <a href="mailto:${lawyer.email}" class="text-white text-xs font-bold flex items-center gap-2 border border-white px-4 py-2 rounded-full bg-corporate-blue/80"><i data-lucide="mail" class="w-3 h-3"></i> Contactar</a>
+                        <div class="absolute inset-0 bg-corporate-blue/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <span class="text-white text-xs font-bold flex items-center gap-2 border border-white px-4 py-2 rounded-full bg-corporate-blue/50"><i data-lucide="eye" class="w-3 h-3"></i> Ver Perfil</span>
                         </div>
                     </div>
                     <h3 class="text-corporate-navy font-medium text-lg group-hover:text-corporate-blue transition-colors">${lawyer.name}</h3>
@@ -338,6 +370,34 @@
                 </div>
             `;
         });
+
+        // FUNCIÓN MODAL ABOGADO
+        function openLawyerModal(index) {
+            const lawyer = lawyers[index];
+            currentModalLawyer = lawyer;
+            
+            document.getElementById('modal-lawyer-img').src = lawyer.img;
+            document.getElementById('modal-lawyer-img').alt = lawyer.name;
+            document.getElementById('modal-lawyer-name').innerText = lawyer.name;
+            document.getElementById('modal-lawyer-role').innerText = lawyer.role;
+            document.getElementById('modal-lawyer-bio').innerHTML = `<p>${lawyer.bio}</p>`;
+            document.getElementById('modal-email-text').innerText = lawyer.email;
+            document.getElementById('modal-lawyer-email').href = `mailto:${lawyer.email}`;
+            
+            lawyerModal.classList.remove('hidden');
+            lawyerModal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeLawyerModal() {
+            lawyerModal.classList.add('hidden');
+            lawyerModal.classList.remove('flex');
+        }
+
+        function askAIMeeting() {
+            closeLawyerModal();
+            askAI(`Quisiera agendar una consulta con ${currentModalLawyer.name}`);
+        }
 
         const practiceAccordion = document.getElementById('practice-accordion');
         practiceAreas.forEach(area => {
@@ -404,92 +464,33 @@
 
         // LÓGICA DEL CHATBOT ENRIQUECIDA
         const legalDB = {
-            "ma": { 
-                keywords: ["fusion", "adquisicion", "compra", "venta de empresa", "ma", "transaccion"], 
-                lawyer: "Roberto Rizik", 
-                area: "Fusiones y Adquisiciones (M&A)",
-                docs: [
-                    { title: "Headrick asesora a Blackstone en adquisición de Cirsa", url: "https://headrick.com.do/wp-content/uploads/2018/05/Headrick-asesora-a-Blackstone-en-su-reciente-adquisición-de-Cirsa-Gaming-Corp.pdf" },
-                    { title: "Transmisión del contrato de trabajo en M&A (Artículo)", url: "https://headrick.com.do/transmision-contrato-trabajo/" }
-                ]
-            },
-            "ip": { 
-                keywords: ["marca", "patente", "onapi", "intelectual", "derechos de autor", "software", "registro"], 
-                lawyer: "Mary Fernández", 
-                area: "Propiedad Intelectual",
-                docs: [
-                    { title: "ONAPI: Avanzando hacia la reapertura", url: "https://headrick.com.do/wp-content/uploads/2020/04/ONAPI-Moving-Forward-to-Reopening.pdf" }
-                ]
-            },
-            "litigios": { 
-                keywords: ["litigio", "demanda", "arbitraje", "juicio", "conflicto", "mediacion", "disputa"], 
-                lawyer: "Francisco Álvarez", 
-                area: "Litigios y Arbitraje",
-                docs: [
-                    { title: "El Tribunal Arbitral de Deportes (Artículo)", url: "https://headrick.com.do/tribunal-arbitral-deportes/" }
-                ]
-            },
-            "laboral": { 
-                keywords: ["laboral", "despido", "empleado", "seguridad social", "trabajo", "nominas", "pension"], 
-                lawyer: "Tomás Hernández Metz", 
-                area: "Derecho Laboral",
-                docs: [
-                    { title: "La suspensión del contrato de trabajo en pandemia", url: "https://headrick.com.do/wp-content/uploads/2020/03/HRAF-Boletin-Informativo.-La-suspensión-del-contrato-de-trabajo-en-tiempos-de-pandemia.pdf" },
-                    { title: "Las cláusulas de no competencia (Artículo)", url: "https://headrick.com.do/clausulas-no-competencia/" }
-                ]
-            },
-            "fiscal": { 
-                keywords: ["fiscal", "tributario", "impuestos", "dgii", "tax", "iva", "itbis"], 
-                lawyer: "Marisol Vicens", 
-                area: "Derecho Fiscal y Tributario",
-                docs: [
-                    { title: "Registro del Responsable Tributario", url: "https://headrick.com.do/wp-content/uploads/2024/11/Registro-del-Responsable-del-Cumplimiento-de-las-Obligaciones-Tributarias-2.pdf" },
-                    { title: "Ley 51-23 Fiscalización Tributaria", url: "https://headrick.com.do/wp-content/uploads/2023/08/Newsletter-Ley-tratamiento-especial-transitorio-de-fiscalizacion-gestion-y-recuperacion-de-deuda-tributaria-01010492-2xA22EA-002-0028.pdf" }
-                ]
-            },
-            "inmobiliario": { 
-                keywords: ["inmobiliario", "terreno", "turismo", "construccion", "obra", "propiedad horizontal", "inmueble"], 
-                lawyer: "Sarah De León", 
-                area: "Derecho Inmobiliario y Turismo",
-                docs: [
-                    { title: "Adquisición de parques eólicos dominicanos", url: "https://headrick.com.do/wp-content/uploads/2022/02/Latin-Lawyer-Several-firms-in-Dominican-wind-farm-acquisition.pdf" },
-                    { title: "Contrato compraventa de emisiones de carbono (Artículo)", url: "https://headrick.com.do/principales-aspectos-contrato-compraventa/" }
-                ]
-            }
+            "ma": { keywords: ["fusion", "adquisicion", "compra", "venta de empresa", "ma", "transaccion"], lawyer: "Roberto Rizik", area: "Fusiones y Adquisiciones (M&A)", docs: [{ title: "Headrick asesora a Blackstone en adquisición de Cirsa", url: "https://headrick.com.do/wp-content/uploads/2018/05/Headrick-asesora-a-Blackstone-en-su-reciente-adquisición-de-Cirsa-Gaming-Corp.pdf" }, { title: "Transmisión del contrato de trabajo en M&A (Artículo)", url: "https://headrick.com.do/transmision-contrato-trabajo/" }] },
+            "ip": { keywords: ["marca", "patente", "onapi", "intelectual", "derechos de autor", "software", "registro"], lawyer: "Mary Fernández", area: "Propiedad Intelectual", docs: [{ title: "ONAPI: Avanzando hacia la reapertura", url: "https://headrick.com.do/wp-content/uploads/2020/04/ONAPI-Moving-Forward-to-Reopening.pdf" }] },
+            "litigios": { keywords: ["litigio", "demanda", "arbitraje", "juicio", "conflicto", "mediacion", "disputa"], lawyer: "Francisco Álvarez", area: "Litigios y Arbitraje", docs: [{ title: "El Tribunal Arbitral de Deportes (Artículo)", url: "https://headrick.com.do/tribunal-arbitral-deportes/" }] },
+            "laboral": { keywords: ["laboral", "despido", "empleado", "seguridad social", "trabajo", "nominas", "pension"], lawyer: "Tomás Hernández Metz", area: "Derecho Laboral", docs: [{ title: "La suspensión del contrato de trabajo en pandemia", url: "https://headrick.com.do/wp-content/uploads/2020/03/HRAF-Boletin-Informativo.-La-suspensión-del-contrato-de-trabajo-en-tiempos-de-pandemia.pdf" }, { title: "Las cláusulas de no competencia (Artículo)", url: "https://headrick.com.do/clausulas-no-competencia/" }] },
+            "fiscal": { keywords: ["fiscal", "tributario", "impuestos", "dgii", "tax", "iva", "itbis"], lawyer: "Marisol Vicens", area: "Derecho Fiscal y Tributario", docs: [{ title: "Registro del Responsable Tributario", url: "https://headrick.com.do/wp-content/uploads/2024/11/Registro-del-Responsable-del-Cumplimiento-de-las-Obligaciones-Tributarias-2.pdf" }, { title: "Ley 51-23 Fiscalización Tributaria", url: "https://headrick.com.do/wp-content/uploads/2023/08/Newsletter-Ley-tratamiento-especial-transitorio-de-fiscalizacion-gestion-y-recuperacion-de-deuda-tributaria-01010492-2xA22EA-002-0028.pdf" }] },
+            "inmobiliario": { keywords: ["inmobiliario", "terreno", "turismo", "construccion", "obra", "propiedad horizontal", "inmueble"], lawyer: "Sarah De León", area: "Derecho Inmobiliario y Turismo", docs: [{ title: "Adquisición de parques eólicos dominicanos", url: "https://headrick.com.do/wp-content/uploads/2022/02/Latin-Lawyer-Several-firms-in-Dominican-wind-farm-acquisition.pdf" }, { title: "Contrato compraventa de emisiones de carbono (Artículo)", url: "https://headrick.com.do/principales-aspectos-contrato-compraventa/" }] }
         };
 
         const literatureKeywords = ["literatura", "libros", "publicaciones", "articulos", "obras", "escribir", "autores"];
         const literatureResponse = `
             <strong>📚 Literatura Legal y Publicaciones Académicas</strong><br>
             Nuestros socios han autorado diversas obras fundamentales para el derecho dominicano. A continuación, le presento nuestro repositorio de libros y artículos destacados:<br><br>
-            
             <div class="bg-slate-100 p-3 rounded mb-2 border-l-4 border-corporate-blue">
                 <strong>📖 Compendio Jurídico de Headrick</strong><br>
                 <span class="text-xs text-slate-500">Colaboración con la Escuela Nacional de la Judicatura (ENJ).</span>
             </div>
-            
             <div class="bg-slate-100 p-3 rounded mb-2 border-l-4 border-corporate-blue">
                 <strong>📖 Regulación y Legislación del Sector Eléctrico Dominicano</strong><br>
                 <a href="http://www.headrick.com.do/docs/en/regulacion_y_legislacion_del_sector_electrico_dominicano.doc" target="_blank" class="text-xs text-corporate-blue underline">Ver Documento</a>
             </div>
-            
             <br><strong>📄 Artículos de Interés Legal:</strong>
             <div class="mt-2 space-y-2">
-                <a href="https://headrick.com.do/transmision-contrato-trabajo/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> La transmisión del contrato de trabajo en M&A (Tomás Hernández)
-                </a>
-                <a href="https://headrick.com.do/clausulas-no-competencia/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Cláusulas de no competencia (Marisol Vicens)
-                </a>
-                <a href="https://headrick.com.do/tribunal-arbitral-deportes/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> El Tribunal Arbitral de Deportes (Manuel Madera)
-                </a>
-                <a href="https://headrick.com.do/nueva-ley-lavado-activos/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Nueva Ley de Lavado de Activos (Sarah De León)
-                </a>
-                <a href="https://headrick.com.do/derrame-petroleo/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2">
-                    <i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Derrame de petróleo y Medioambiente (Eileen Jiménez)
-                </a>
+                <a href="https://headrick.com.do/transmision-contrato-trabajo/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> La transmisión del contrato de trabajo en M&A (Tomás Hernández)</a>
+                <a href="https://headrick.com.do/clausulas-no-competencia/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Cláusulas de no competencia (Marisol Vicens)</a>
+                <a href="https://headrick.com.do/tribunal-arbitral-deportes/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> El Tribunal Arbitral de Deportes (Manuel Madera)</a>
+                <a href="https://headrick.com.do/nueva-ley-lavado-activos/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Nueva Ley de Lavado de Activos (Sarah De León)</a>
+                <a href="https://headrick.com.do/derrame-petroleo/" target="_blank" class="block bg-slate-50 hover:bg-slate-200 transition-colors p-2 rounded text-xs text-corporate-blue flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 flex-shrink-0"></i> Derrame de petróleo y Medioambiente (Eileen Jiménez)</a>
             </div>
             <br>¿Le gustaría agendar una consulta con alguno de nuestros autores?
         `;
@@ -557,6 +558,24 @@
         function processLegalQuery(text) {
             const lowerText = text.toLowerCase();
 
+            // Revisión si el usuario pide cita con un abogado específico (ej: desde el modal)
+            let specificLawyer = null;
+            for (const lawyer of lawyers) {
+                if (lowerText.includes(lawyer.name.toLowerCase())) {
+                    specificLawyer = lawyer;
+                    break;
+                }
+            }
+
+            if (specificLawyer) {
+                conversationState.area = "Consulta General";
+                conversationState.lawyer = specificLawyer.name;
+                const response = `Entendido. Le asignaré su consulta a <strong>${specificLawyer.name}</strong>, ${specificLawyer.role}. <br><br>${specificLawyer.bio}<br><br>¿Le gustaría agendar una consulta inicial de 30 minutos con él/ella?`;
+                addMessage(response, 'bot', true);
+                setTimeout(() => showBookingOptions(), 500);
+                return;
+            }
+
             if (literatureKeywords.some(kw => lowerText.includes(kw))) {
                 addMessage(literatureResponse, 'bot', true);
                 setTimeout(() => showBookingOptions(), 500);
@@ -580,7 +599,6 @@
             if (foundArea) {
                 conversationState.area = foundArea.area;
                 conversationState.lawyer = foundArea.lawyer;
-                
                 let docsHtml = "";
                 if (foundArea.docs && foundArea.docs.length > 0) {
                     docsHtml = `<br><br><strong>📄 Documentos relacionados que pueden interesarle:</strong><div class="mt-2 space-y-2">`;
@@ -589,9 +607,7 @@
                     });
                     docsHtml += `</div>`;
                 }
-
                 const response = `He analizado su consulta. Su caso encaja en nuestro departamento de <strong>${foundArea.area}</strong>. Para asegurar el mejor resultado, le asignaré a nuestro equipo liderado por <strong>${foundArea.lawyer}</strong>.${docsHtml}<br><br>¿Le gustaría agendar una consulta inicial de 30 minutos con él/ella?`;
-                
                 addMessage(response, 'bot', true);
                 setTimeout(() => showBookingOptions(), 500);
             } else {
